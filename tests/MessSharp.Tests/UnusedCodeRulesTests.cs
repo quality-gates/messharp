@@ -1225,6 +1225,82 @@ public class Foo
     }
 
     [Fact]
+    public void UnusedPrivateMethod_GenericBareCall_NoFire()
+    {
+        // Issue #294: an unqualified call with explicit type arguments
+        // (GenericNameSyntax) is a use of the method.
+        var src = @"
+public class Foo
+{
+    private static int Echo<T>(int value) => value;
+    public int Run() { return Echo<string>(1); }
+}";
+        var vs = Analyze(src);
+        MustNotHave(vs, "UnusedPrivateMethod");
+    }
+
+    [Fact]
+    public void UnusedPrivateMethod_GenericMethodGroup_NoFire()
+    {
+        // Issue #294: a bare generic method group is a use of the method.
+        var src = @"
+using System;
+public class Foo
+{
+    private static void Grouped<T>() { }
+    public void Run() { Action action = Grouped<string>; action(); }
+}";
+        var vs = Analyze(src);
+        MustNotHave(vs, "UnusedPrivateMethod");
+    }
+
+    [Fact]
+    public void UnusedPrivateMethod_ConditionalGenericCall_NoFire()
+    {
+        // Issue #294: a conditional-access generic call is a use of the method.
+        var src = @"
+public class Foo
+{
+    private void Reset<T>() { }
+    public void Run(Foo other) { other?.Reset<int>(); }
+}";
+        var vs = Analyze(src);
+        MustNotHave(vs, "UnusedPrivateMethod");
+    }
+
+    [Fact]
+    public void UnusedPrivateMethod_GenericCallParameterShadowing_Fires()
+    {
+        // A GenericName shadowed by a parameter is not a member use.
+        var src = @"
+public class Foo
+{
+    private void Helper<T>() { }
+    public void Use(int Helper) { Helper<string>(); }
+}";
+        var vs = Analyze(src);
+        MustHave(vs, "UnusedPrivateMethod");
+        Assert.Contains(vs, v => v.Rule.Name == "UnusedPrivateMethod"
+            && v.Description.Contains("Helper"));
+    }
+
+    [Fact]
+    public void UnusedPrivateMethod_GenericCallLocalShadowing_Fires()
+    {
+        // A GenericName shadowed by a local variable is not a member use.
+        var src = @"
+public class Foo
+{
+    private void Helper<T>() { }
+    public void Use() { int Helper = 0; Helper<string>(); }
+}";
+        var vs = Analyze(src);
+        MustHave(vs, "UnusedPrivateMethod");
+        Assert.Contains(vs, v => v.Rule.Name == "UnusedPrivateMethod"
+            && v.Description.Contains("Helper"));
+    }
+
+    [Fact]
     public void UnusedPrivateMethod_PublicMethod_NotChecked()
     {
         var src = @"

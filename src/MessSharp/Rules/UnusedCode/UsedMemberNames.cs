@@ -15,12 +15,14 @@ internal static class UsedMemberNames
 {
     /// <summary>
     /// Collects every identifier that appears as: a member-access selector
-    /// (this.Name or x.Name), an object-initializer key, or a nameof()
-    /// argument — all of which count as "read" for field-usage purposes.
-    /// Also collects bare identifier reads (covers access without `this.`),
-    /// except when the identifier is only a plain-assignment target or is
-    /// lexically bound to a local variable or parameter that shadows the
-    /// member name.
+    /// (this.Name or x.Name), a conditional-access selector (x?.Name),
+    /// an object-initializer key, or a nameof() argument — all of which
+    /// count as "read" for field-usage purposes.
+    /// Also collects bare name reads, including generic names with explicit
+    /// type arguments (Echo&lt;string&gt;, Grouped&lt;string&gt;), which cover
+    /// access without `this.`, except when the name is only a
+    /// plain-assignment target or is lexically bound to a local variable
+    /// or parameter that shadows the member name.
     /// </summary>
     public static IReadOnlyList<IReadOnlySet<string>> Collect(RuleContext ctx, ClassModel cls)
     {
@@ -55,9 +57,10 @@ internal static class UsedMemberNames
     private static void CollectUsedNode(SyntaxNode node, HashSet<string> used)
     {
         if (TryCollectMemberAccess(node, used)) return;
+        if (TryCollectMemberBinding(node, used)) return;
         if (TryCollectInitializerAssignment(node, used)) return;
         if (TryCollectNameof(node, used)) return;
-        CollectBareIdentifier(node, used);
+        CollectBareName(node, used);
     }
 
     private static bool TryCollectMemberAccess(SyntaxNode node, HashSet<string> used)
@@ -67,6 +70,16 @@ internal static class UsedMemberNames
 
         if (!WriteOnlyTarget.Matches(mae))
             used.Add(mae.Name.Identifier.Text);
+        return true;
+    }
+
+    private static bool TryCollectMemberBinding(SyntaxNode node, HashSet<string> used)
+    {
+        var binding = node as MemberBindingExpressionSyntax;
+        if (binding is null) return false;
+
+        if (!WriteOnlyTarget.Matches(binding))
+            used.Add(binding.Name.Identifier.Text);
         return true;
     }
 
@@ -83,14 +96,14 @@ internal static class UsedMemberNames
         return true;
     }
 
-    private static void CollectBareIdentifier(SyntaxNode node, HashSet<string> used)
+    private static void CollectBareName(SyntaxNode node, HashSet<string> used)
     {
-        var id = node as IdentifierNameSyntax;
-        if (id is null) return;
-        if (IsDeclarationContext(id)) return;
-        if (WriteOnlyTarget.Matches(id)) return;
-        if (LexicalScopes.IsShadowed(id)) return;
-        used.Add(id.Identifier.Text);
+        var name = node as SimpleNameSyntax;
+        if (name is null) return;
+        if (IsDeclarationContext(name)) return;
+        if (WriteOnlyTarget.Matches(name)) return;
+        if (LexicalScopes.IsShadowed(name, name.Identifier.Text)) return;
+        used.Add(name.Identifier.Text);
     }
 
     private static bool TryCollectNameof(SyntaxNode node, HashSet<string> used)
@@ -111,12 +124,12 @@ internal static class UsedMemberNames
         return true;
     }
 
-    private static bool IsDeclarationContext(IdentifierNameSyntax id)
+    private static bool IsDeclarationContext(SimpleNameSyntax name)
     {
         // variable declarator, field declarator, parameter — these are
         // definitions not reads; exclude them from the "used" set.
-        var parent = id.Parent;
-        if (parent is VariableDeclaratorSyntax vd && vd.Identifier.Text == id.Identifier.Text)
+        var parent = name.Parent;
+        if (parent is VariableDeclaratorSyntax vd && vd.Identifier.Text == name.Identifier.Text)
             return true;
         return false;
     }
