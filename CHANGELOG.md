@@ -40,6 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Detect static field access outside the scopes of catch variables and query range variables.
 - Count paths inside `checked` and `unchecked` statement blocks when calculating NPath complexity.
 - Apply `--ignore-tests` to explicit files and directories inside test-named directories.
+- `UnusedPrivateMethod` no longer flags private generic methods referenced with explicit type arguments through a bare call, a bare method group, or a conditional access (`Echo<string>(1)`, `Grouped<string>`, `other?.Reset<int>()`) (#294).
 
 ## [0.2.23] - 2026-11-07
 
