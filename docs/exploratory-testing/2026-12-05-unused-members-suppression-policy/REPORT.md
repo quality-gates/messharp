@@ -107,7 +107,7 @@ The pass did not cover the explicitness rulesets, discovery options (`--suffixes
 
 An independent agent reproduced both bugs, repeated the duplicate search and checked the report against the evidence. Its verdict was PASS+NOTES, and the notes on accuracy and omissions were applied. The candidate passed `githooks/pre-commit` (format, warnings-as-errors build, 1,484 tests, self-analysis) and a `csharp` self-analysis.
 
-On the report's pull request, the Mutation Testing workflow failed at Stryker test discovery. `main` at the base commit fails the same way. This is outside the three journeys and was filed as [#297](https://github.com/quality-gates/messharp/issues/297). The repository's rules do not require that check.
+On the report's pull request, the Mutation Testing workflow failed at Stryker test discovery. `main` at the base commit fails the same way, and the abort has appeared intermittently on earlier `main` runs. This is outside the three journeys and was filed as [#297](https://github.com/quality-gates/messharp/issues/297). GitHub does not require the check for merging, but step 7 of the shipping workflow in `CLAUDE.md` asks for green Actions.
 
 The pass owned one container (`et-messharp-teekdc`) and a detached `v0.2.23` worktree. Both were removed before this report was committed. The report worktree, its branch and the scratch directory are removed after merge.
 
