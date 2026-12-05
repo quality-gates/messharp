@@ -42,6 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Apply `--ignore-tests` to explicit files and directories inside test-named directories.
 - `UnusedPrivateMethod` no longer flags private generic methods referenced with explicit type arguments through a bare call, a bare method group, or a conditional access (`Echo<string>(1)`, `Grouped<string>`, `other?.Reset<int>()`) (#294).
 - `UnusedPrivateMethod` no longer flags a private static `Main` entry point the runtime calls, for any compiler-accepted entry shape (`void`/`int`/`Task`/`Task<int>`, with no parameter or a single `string[]`); an instance `Main` or any other signature named `Main` is still reported (#295).
+- Pin the .NET SDK to 8.x with a root `global.json` (`rollForward: latestFeature`) so Stryker test discovery no longer aborts when a newer SDK (e.g. 11) is installed on the runner: SDK 11 build output is incompatible with Stryker 4.16's bundled pre-18 TestPlatform, which `NullReferenceException`s in `GetTestHostPath` and reports 0 tests, while `dotnet test` with the SDK's own newer TestPlatform kept passing (#297).
 
 ## [0.2.23] - 2026-11-07
 
