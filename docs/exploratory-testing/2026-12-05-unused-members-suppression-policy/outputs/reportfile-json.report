@@ -1,0 +1,79 @@
+{
+  "version": "0.0.0-dev",
+  "package": "messharp",
+  "timestamp": "2026-12-05T01:14:14.9902909+00:00",
+  "files": [
+    {
+      "file": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/A & B.cs",
+      "violations": [
+        {
+          "beginLine": 2,
+          "endLine": 5,
+          "package": "",
+          "function": "",
+          "class": "",
+          "method": "",
+          "description": "Avoid classes with short names like A. Configured minimum length is 3.",
+          "rule": "ShortClassName",
+          "ruleSet": "Naming Rules",
+          "externalInfoUrl": "https://phpmd.org/rules/naming.html#shortclassname",
+          "priority": 3
+        },
+        {
+          "beginLine": 4,
+          "endLine": 4,
+          "package": "",
+          "function": "",
+          "class": "",
+          "method": "",
+          "description": "Avoid excessively long variable names like averyveryverylongname. Keep variable name length under 10.",
+          "rule": "LongVariable",
+          "ruleSet": "Naming Rules",
+          "externalInfoUrl": "https://phpmd.org/rules/naming.html#longvariable",
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "file": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Z.cs",
+      "violations": [
+        {
+          "beginLine": 1,
+          "endLine": 1,
+          "package": "",
+          "function": "",
+          "class": "Z",
+          "method": "",
+          "description": "Avoid unused private fields such as 'unused'.",
+          "rule": "UnusedPrivateField",
+          "ruleSet": "Unused Code Rules",
+          "externalInfoUrl": "https://phpmd.org/rules/unusedcode.html#unusedprivatefield",
+          "priority": 3
+        },
+        {
+          "beginLine": 1,
+          "endLine": 1,
+          "package": "",
+          "function": "",
+          "class": "",
+          "method": "",
+          "description": "Avoid classes with short names like Z. Configured minimum length is 3.",
+          "rule": "ShortClassName",
+          "ruleSet": "Naming Rules",
+          "externalInfoUrl": "https://phpmd.org/rules/naming.html#shortclassname",
+          "priority": 3
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "fileName": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs",
+      "message": "CS1026: ) expected on line 1"
+    },
+    {
+      "fileName": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs",
+      "message": "CS1513: } expected on line 1"
+    }
+  ]
+}

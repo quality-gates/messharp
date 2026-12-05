@@ -1,0 +1,8 @@
+<ruleset name="second">
+  <rule ref="naming/ShortVariable">
+    <properties>
+      <property name="minimum" value="5" />
+      <property name="exceptions" value="id, db" />
+    </properties>
+  </rule>
+</ruleset>

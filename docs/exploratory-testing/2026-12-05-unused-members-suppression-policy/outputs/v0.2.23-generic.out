@@ -1,0 +1,4 @@
+v23/fixtures/generic/Calls.cs:5  UnusedPrivateMethod  Avoid unused private methods such as 'Echo'.
+v23/fixtures/generic/Calls.cs:6  UnusedPrivateMethod  Avoid unused private methods such as 'Reset'.
+v23/fixtures/generic/Gen.cs:5    UnusedPrivateMethod  Avoid unused private methods such as 'Generic'.
+v23/fixtures/generic/Gen.cs:8    UnusedPrivateMethod  Avoid unused private methods such as 'Grouped'.

@@ -1,0 +1,2 @@
+v23/fixtures/entry/Entry.cs:7    UnusedPrivateMethod  Avoid unused private methods such as 'Main'.
+v23/fixtures/entry/Program.cs:7  UnusedPrivateMethod  Avoid unused private methods such as 'Main'.

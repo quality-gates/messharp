@@ -1,0 +1,13 @@
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:13  UnusedPrivateField         Avoid unused private fields such as 'Bad_Field'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:19  UnusedPrivateField         Avoid unused private fields such as 'q'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:23  UnusedFormalParameter      Avoid unused parameters such as 'deadParam'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:28  UnusedLocalVariable        Avoid unused local variables such as 'quiet'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:29  UnusedLocalVariable        Avoid unused local variables such as 'loud'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:46  CamelCasePropertyName      The property a_b is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:46  ConstantNamingConventions  Constant a_b should be defined in PascalCase
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:51  ShortMethodName            Avoid using short method names like Rec::M(). The configured minimum method name length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:51  UnusedFormalParameter      Avoid unused parameters such as 'Bad_Param'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:54  UnusedFormalParameter      Avoid unused parameters such as 'deadAttr'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:59  ShortVariable              Avoid variables with short names like on. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:67  CamelCaseMethodName        The method get_Value is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:76  CamelCaseMethodName        The method operator - is not named in PascalCase.

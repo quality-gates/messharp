@@ -1,0 +1,50 @@
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Idioms.cs:18     UnusedPrivateField       Avoid unused private fields such as 'Width'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Idioms.cs:20     UnusedPrivateMethod      Avoid unused private methods such as 'Echo'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Idioms.cs:22     UnusedPrivateMethod      Avoid unused private methods such as 'Convert'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Idioms.cs:23     UnusedFormalParameter    Avoid unused parameters such as 'sender'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Idioms.cs:23     UnusedFormalParameter    Avoid unused parameters such as 'e'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Idioms.cs:23     ShortVariable            Avoid variables with short names like e. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Idioms.cs:47     UnusedPrivateMethod      Avoid unused private methods such as 'AfterLoad'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Idioms.cs:48     UnusedFormalParameter    Avoid unused parameters such as 'context'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:9      UnusedFormalParameter    Avoid unused parameters such as 'unusedCapacity'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:9      LackOfCohesionOfMethods  The OrderBook has a Lack of Cohesion Of Methods (LCOM4) value of 4. Consider to split this class into 4 smaller classes.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:13     UnusedPrivateField       Avoid unused private fields such as 's_total'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:13     GlobalVariable           Avoid using static mutable state: s_total.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:13     CamelCasePropertyName    The property s_total is not named in camelCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:17     CamelCaseMethodName      The method get_Name is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:17     CamelCaseMethodName      The method set_Name is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:19     BooleanGetMethodName     The 'GetActive()' method which returns a boolean should be named 'Is...()' or 'Has...()'
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:20     BooleanGetMethodName     The 'GetReady()' method which returns a boolean should be named 'Is...()' or 'Has...()'
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:22     UnusedFormalParameter    Avoid unused parameters such as 'urgent'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:22     BooleanArgumentFlag      The method OrderBook::Add has a boolean flag argument urgent, which is a certain sign of a Single Responsibility Principle violation.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:39     UnusedLocalVariable      Avoid unused local variables such as 'sku'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:49     UnusedLocalVariable      Avoid unused local variables such as 'parsed'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:51     DevelopmentCodeFragment  The method Parse() calls the typical debug function Console.WriteLine() which is mostly only used during development.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:51     StaticAccess             Avoid using static access to class 'Console' in method 'Parse'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:54     UnusedLocalVariable      Avoid unused local variables such as 'ex'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:56     UnusedLocalVariable      Avoid unused local variables such as 'second'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:57     DevelopmentCodeFragment  The method Parse() calls the typical debug function Console.WriteLine() which is mostly only used during development.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:57     StaticAccess             Avoid using static access to class 'Console' in method 'Parse'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:65     UnusedLocalVariable      Avoid unused local variables such as 'assigned'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:68     ShortVariable            Avoid variables with short names like f. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:70     DevelopmentCodeFragment  The method Parse() calls the typical debug function Console.WriteLine() which is mostly only used during development.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:70     StaticAccess             Avoid using static access to class 'Console' in method 'Parse'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:73     ShortVariable            Avoid variables with short names like b. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:73     ShortVariable            Avoid variables with short names like a. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:74     ShortVariable            Avoid variables with short names like b. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:74     ShortVariable            Avoid variables with short names like a. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:76     UnusedFormalParameter    Avoid unused parameters such as 'value'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:78     UnusedPrivateMethod      Avoid unused private methods such as 'Orphan'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:83     ShortVariable            Avoid variables with short names like x. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Orders.cs:83     ShortVariable            Avoid variables with short names like y. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Partial.A.cs:6   UnusedPrivateField       Avoid unused private fields such as '_shadowed'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Partial.A.cs:10  UnusedPrivateMethod      Avoid unused private methods such as 'Generic'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Partial.B.cs:5   CamelCaseParameterName   The parameter _shadowed is not named in camelCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Pat.cs:9         UnusedLocalVariable      Avoid unused local variables such as 'declared'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Prop.cs:6        CamelCaseMethodName      The method get_Name is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Prop.cs:6        CamelCaseMethodName      The method set_Name is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Prop.cs:7        CamelCaseMethodName      The method get_Size is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Prop.cs:8        CamelCaseMethodName      The method get_Title is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Prop.cs:8        CamelCaseMethodName      The method init_Title is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Prop.cs:11       CamelCaseMethodName      The method operator + is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/idioms/Prop.cs:11       UnusedFormalParameter    Avoid unused parameters such as 'right'.

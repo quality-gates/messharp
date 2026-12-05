@@ -1,0 +1,80 @@
+[
+  {
+    "type": "issue",
+    "check_name": "ShortClassName",
+    "description": "Avoid classes with short names like A. Configured minimum length is 3.",
+    "fingerprint": "646f63732f6578706c6f7261746f72792d74657374696e672f323032362d31322d30352d756e757365642d6d656d626572732d7375707072657373696f6e2d706f6c6963792f66697874757265732f706f6c6963792f7372632f41202620422e63733a323a53686f7274436c6173734e616d65",
+    "severity": "major",
+    "location": {
+      "path": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/A & B.cs",
+      "lines": {
+        "begin": 2
+      }
+    }
+  },
+  {
+    "type": "issue",
+    "check_name": "LongVariable",
+    "description": "Avoid excessively long variable names like averyveryverylongname. Keep variable name length under 10.",
+    "fingerprint": "646f63732f6578706c6f7261746f72792d74657374696e672f323032362d31322d30352d756e757365642d6d656d626572732d7375707072657373696f6e2d706f6c6963792f66697874757265732f706f6c6963792f7372632f41202620422e63733a343a4c6f6e675661726961626c65",
+    "severity": "critical",
+    "location": {
+      "path": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/A & B.cs",
+      "lines": {
+        "begin": 4
+      }
+    }
+  },
+  {
+    "type": "issue",
+    "check_name": "UnusedPrivateField",
+    "description": "Avoid unused private fields such as 'unused'.",
+    "fingerprint": "646f63732f6578706c6f7261746f72792d74657374696e672f323032362d31322d30352d756e757365642d6d656d626572732d7375707072657373696f6e2d706f6c6963792f66697874757265732f706f6c6963792f7372632f5a2e63733a313a556e75736564507269766174654669656c64",
+    "severity": "major",
+    "location": {
+      "path": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Z.cs",
+      "lines": {
+        "begin": 1
+      }
+    }
+  },
+  {
+    "type": "issue",
+    "check_name": "ShortClassName",
+    "description": "Avoid classes with short names like Z. Configured minimum length is 3.",
+    "fingerprint": "646f63732f6578706c6f7261746f72792d74657374696e672f323032362d31322d30352d756e757365642d6d656d626572732d7375707072657373696f6e2d706f6c6963792f66697874757265732f706f6c6963792f7372632f5a2e63733a313a53686f7274436c6173734e616d65",
+    "severity": "major",
+    "location": {
+      "path": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Z.cs",
+      "lines": {
+        "begin": 1
+      }
+    }
+  },
+  {
+    "type": "issue",
+    "check_name": "parse-error",
+    "description": "CS1026: ) expected on line 1",
+    "fingerprint": "646f63732f6578706c6f7261746f72792d74657374696e672f323032362d31322d30352d756e757365642d6d656d626572732d7375707072657373696f6e2d706f6c6963792f66697874757265732f706f6c6963792f7372632f42726f6b656e2e63733a4353313032363a2029206578706563746564206f6e206c696e652031",
+    "severity": "blocker",
+    "location": {
+      "path": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs",
+      "lines": {
+        "begin": 1
+      }
+    }
+  },
+  {
+    "type": "issue",
+    "check_name": "parse-error",
+    "description": "CS1513: } expected on line 1",
+    "fingerprint": "646f63732f6578706c6f7261746f72792d74657374696e672f323032362d31322d30352d756e757365642d6d656d626572732d7375707072657373696f6e2d706f6c6963792f66697874757265732f706f6c6963792f7372632f42726f6b656e2e63733a4353313531333a207d206578706563746564206f6e206c696e652031",
+    "severity": "blocker",
+    "location": {
+      "path": "docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs",
+      "lines": {
+        "begin": 1
+      }
+    }
+  }
+]

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>messharp report</title></head><body>
+<h1>messharp report</h1>
+<h2>docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/A &amp; B.cs</h2>
+<table border="1" cellspacing="0" cellpadding="3">
+<tr><th>Line</th><th>Rule</th><th>Description</th></tr>
+<tr><td>2</td><td>ShortClassName</td><td>Avoid classes with short names like A. Configured minimum length is 3.</td></tr>
+<tr><td>4</td><td>LongVariable</td><td>Avoid excessively long variable names like averyveryverylongname. Keep variable name length under 10.</td></tr>
+</table>
+<h2>docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Z.cs</h2>
+<table border="1" cellspacing="0" cellpadding="3">
+<tr><th>Line</th><th>Rule</th><th>Description</th></tr>
+<tr><td>1</td><td>UnusedPrivateField</td><td>Avoid unused private fields such as &#039;unused&#039;.</td></tr>
+<tr><td>1</td><td>ShortClassName</td><td>Avoid classes with short names like Z. Configured minimum length is 3.</td></tr>
+</table>
+<p>docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs: CS1026: ) expected on line 1</p>
+<p>docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs: CS1513: } expected on line 1</p>
+</body></html>
