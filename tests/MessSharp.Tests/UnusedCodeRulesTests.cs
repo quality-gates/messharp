@@ -1326,6 +1326,97 @@ public class Foo
     }
 
     [Fact]
+    public void UnusedPrivateMethod_EntryPoint_ImplicitPrivateStaticVoid_NotChecked()
+    {
+        // Issue #295: the runtime calls Main; it needs no source reference.
+        var src = @"
+using System;
+
+namespace App;
+
+internal class Program
+{
+    static void Main(string[] args)
+    {
+        Console.Write(1);
+    }
+}";
+        var vs = Analyze(src);
+        MustNotHave(vs, "UnusedPrivateMethod");
+    }
+
+    [Fact]
+    public void UnusedPrivateMethod_EntryPoint_PrivateAsyncTaskInt_NotChecked()
+    {
+        // Issue #295: private static async Task<int> Main in a static class.
+        var src = @"
+using System.Threading.Tasks;
+
+static class Program
+{
+    private static async Task<int> Main(string[] args)
+    {
+        await Task.Delay(0);
+        return 0;
+    }
+}";
+        var vs = Analyze(src);
+        MustNotHave(vs, "UnusedPrivateMethod");
+    }
+
+    [Theory]
+    [InlineData("class P { static void Main(string[] a) { } }")]
+    [InlineData("class P { private static void Main(string[] a) { } }")]
+    [InlineData("class P { static void Main() { } }")]
+    [InlineData("class P { static int Main(string[] a) { } }")]
+    [InlineData("class P { static System.Int32 Main(string[] a) { } }")]
+    [InlineData("class P { static global::System.Int32 Main(string[] a) { } }")]
+    [InlineData("class P { static System.Threading.Tasks.Task Main(string[] a) { } }")]
+    [InlineData("class P { static System.Threading.Tasks.Task<int> Main(string[] a) { } }")]
+    [InlineData("class P { static global::System.Threading.Tasks.Task<int> Main(string[] a) { } }")]
+    [InlineData("class P { private static async System.Threading.Tasks.Task<int> Main(string[] a) { } }")]
+    [InlineData("class P { static void Main(params string[] a) { } }")]
+    [InlineData("class P { static void Main(string[] a = null) { } }")]
+    [InlineData("class P { static unsafe void Main(string[] a) { } }")]
+    [InlineData("class P { static void Main(String[] a) { } }")]
+    [InlineData("class P { static void Main(System.String[] a) { } }")]
+    [InlineData("class P { static void Main(global::System.String[] a) { } }")]
+    [InlineData("class P { static void Main(string?[] a) { } }")]
+    [InlineData("class P { static void Main(string[]? a) { } }")]
+    [InlineData("class P { static System.Threading.Tasks.Task<int>? Main(string[] a) { } }")]
+    [InlineData("struct P { static void Main(string[] a) { } }")]
+    public void UnusedPrivateMethod_EntryPointShapes_NotChecked(string src)
+    {
+        var vs = Analyze(src);
+        MustNotHave(vs, "UnusedPrivateMethod");
+    }
+
+    [Theory]
+    [InlineData("class P { void Main(string[] a) { } }")]
+    [InlineData("class P { static string Main(string[] a) { } }")]
+    [InlineData("class P { static void Main(int x) { } }")]
+    [InlineData("class P { static void Main(string[] a, string[] b) { } }")]
+    [InlineData("class P { static void Main<T>(string[] a) { } }")]
+    [InlineData("class P<T> { static void Main(string[] a) { } }")]
+    [InlineData("class P { static async void Main(string[] a) { } }")]
+    [InlineData("class P { static async int Main(string[] a) { } }")]
+    [InlineData("class P { static System.Threading.Tasks.ValueTask<int> Main(string[] a) { } }")]
+    [InlineData("class P { static void Main(string[,] a) { } }")]
+    [InlineData("class P { static void Main(string[][] a) { } }")]
+    [InlineData("class P { static void Main(ref string[] a) { } }")]
+    [InlineData("class P { static int? Main(string[] a) { } }")]
+    [InlineData("class P { static System.Threading.Tasks.Task<int?> Main(string[] a) { } }")]
+    [InlineData("class P { static void NotMain(string[] a) { } }")]
+    [InlineData("class P { static void main(string[] a) { } }")]
+    [InlineData("class P { static void Main(string a) { } }")]
+    [InlineData("class P { static void Main(object[] a) { } }")]
+    public void UnusedPrivateMethod_NonEntryPointMainShapes_Fire(string src)
+    {
+        var vs = Analyze(src);
+        MustHave(vs, "UnusedPrivateMethod");
+    }
+
+    [Fact]
     public void UnusedPrivateMethod_NestedClass_Fires()
     {
         var src = @"

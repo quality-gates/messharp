@@ -50,6 +50,58 @@ public class TypeShapesTests
         Assert.Equal(expected, TypeShapes.IsTaskWithoutResult(SyntaxFactory.ParseTypeName(type)));
 
     [Theory]
+    [InlineData("int", true)]
+    [InlineData("Int32", true)]
+    [InlineData("System.Int32", true)]
+    [InlineData("global::System.Int32", true)]
+    [InlineData("int?", false)]
+    [InlineData("Nullable<int>", false)]
+    [InlineData("Other.Int32", false)]
+    [InlineData("bool", false)]
+    public void IsInt_ClassifiesSpellings(string type, bool expected) =>
+        Assert.Equal(expected, TypeShapes.IsInt(SyntaxFactory.ParseTypeName(type)));
+
+    [Theory]
+    [InlineData("Task", true)]
+    [InlineData("System.Threading.Tasks.Task", true)]
+    [InlineData("global::System.Threading.Tasks.Task", true)]
+    [InlineData("Task?", true)]
+    [InlineData("ValueTask", false)]
+    [InlineData("Task<int>", false)]
+    [InlineData("int", false)]
+    public void IsTask_ClassifiesTasks(string type, bool expected) =>
+        Assert.Equal(expected, TypeShapes.IsTask(SyntaxFactory.ParseTypeName(type)));
+
+    [Theory]
+    [InlineData("Task<int>", true)]
+    [InlineData("Task<Int32>", true)]
+    [InlineData("Task<System.Int32>", true)]
+    [InlineData("System.Threading.Tasks.Task<int>", true)]
+    [InlineData("global::System.Threading.Tasks.Task<int>", true)]
+    [InlineData("System.Threading.Tasks.Task<int>?", true)]
+    [InlineData("Task<int?>", false)]
+    [InlineData("System.Threading.Tasks.ValueTask<int>", false)]
+    [InlineData("Task", false)]
+    public void IsTaskWithIntResult_ClassifiesTasks(string type, bool expected) =>
+        Assert.Equal(expected, TypeShapes.IsTaskWithIntResult(SyntaxFactory.ParseTypeName(type)));
+
+    [Theory]
+    [InlineData("string[]", true)]
+    [InlineData("String[]", true)]
+    [InlineData("System.String[]", true)]
+    [InlineData("global::System.String[]", true)]
+    [InlineData("string?[]", true)]
+    [InlineData("string[]?", true)]
+    [InlineData("string[,]", false)]
+    [InlineData("string[][]", false)]
+    [InlineData("string[1]", false)]
+    [InlineData("object[]", false)]
+    [InlineData("string", false)]
+    [InlineData("Other.String[]", false)]
+    public void IsStringArray_ClassifiesArrays(string type, bool expected) =>
+        Assert.Equal(expected, TypeShapes.IsStringArray(SyntaxFactory.ParseTypeName(type)));
+
+    [Theory]
     [InlineData("Customer", "Customer")]
     [InlineData("System.Threading.Tasks.Task<Customer>", "Task,Customer")]
     [InlineData("Dictionary<string, List<Order>>", "Dictionary,string?,List,Order")]

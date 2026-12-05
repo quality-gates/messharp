@@ -41,6 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Count paths inside `checked` and `unchecked` statement blocks when calculating NPath complexity.
 - Apply `--ignore-tests` to explicit files and directories inside test-named directories.
 - `UnusedPrivateMethod` no longer flags private generic methods referenced with explicit type arguments through a bare call, a bare method group, or a conditional access (`Echo<string>(1)`, `Grouped<string>`, `other?.Reset<int>()`) (#294).
+- `UnusedPrivateMethod` no longer flags a private static `Main` entry point the runtime calls, for any compiler-accepted entry shape (`void`/`int`/`Task`/`Task<int>`, with no parameter or a single `string[]`); an instance `Main` or any other signature named `Main` is still reported (#295).
 
 ## [0.2.23] - 2026-11-07
 
