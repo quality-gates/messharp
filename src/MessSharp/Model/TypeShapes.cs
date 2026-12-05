@@ -44,19 +44,38 @@ public static class TypeShapes
         _ => false,
     };
 
+    /// <summary><c>int</c>, <c>Int32</c>, <c>System.Int32</c> or <c>global::System.Int32</c>.</summary>
+    public static bool IsInt(TypeSyntax? type) => type switch
+    {
+        PredefinedTypeSyntax predefined => predefined.Keyword.IsKind(SyntaxKind.IntKeyword),
+        IdentifierNameSyntax id => id.Identifier.Text == "Int32",
+        QualifiedNameSyntax { Left: var left, Right.Identifier.Text: "Int32" } => IsSystemNamespace(left),
+        _ => false,
+    };
+
+    /// <summary>A non-generic <c>Task</c>, unqualified or qualified, with an optional <c>?</c> annotation.</summary>
+    public static bool IsTask(TypeSyntax? type) => IsTaskShape(UnwrapReferenceNullable(type));
+
+    /// <summary><c>Task&lt;int&gt;</c> in any <see cref="IsInt"/> spelling, with an optional <c>?</c> annotation.</summary>
+    public static bool IsTaskWithIntResult(TypeSyntax? type) => IsTaskWithIntShape(UnwrapReferenceNullable(type));
+
+    /// <summary>A single-dimension array of <c>string</c> in any spelling, with an optional <c>?</c> annotation.</summary>
+    public static bool IsStringArray(TypeSyntax? type)
+    {
+        if (UnwrapReferenceNullable(type) is not ArrayTypeSyntax array) return false;
+        if (array.RankSpecifiers.Count != 1) return false;
+        if (array.RankSpecifiers[0].Sizes.Count != 1) return false;
+        if (!array.RankSpecifiers[0].Sizes[0].IsKind(SyntaxKind.OmittedArraySizeExpression)) return false;
+        return IsStringName(UnwrapReferenceNullable(array.ElementType));
+    }
+
     /// <summary>
     /// The simple name of every named type in <paramref name="type"/>, including
     /// generic type arguments and tuple, array and nullable element types.
     /// Namespace and alias qualifiers are skipped, so
     /// <c>System.Threading.Tasks.Task&lt;Customer&gt;</c> yields Task and Customer.
     /// </summary>
-    public static IEnumerable<string> NamedTypes(TypeSyntax? type) => type == null
-        ? []
-        : type.DescendantNodesAndSelf()
-            .OfType<SimpleNameSyntax>()
-            .Where(name => !IsQualifier(name))
-            .Select(name => name.Identifier.ValueText)
-            .Where(name => name.Length > 0);
+    public static IEnumerable<string> NamedTypes(TypeSyntax? type) => TypeNames.NamedTypes(type);
 
     private static TypeSyntax UnwrapNullable(TypeSyntax type) => type switch
     {
@@ -64,6 +83,35 @@ public static class TypeShapes
         GenericNameSyntax { Identifier.Text: "Nullable", TypeArgumentList.Arguments: [var inner] } => inner,
         QualifiedNameSyntax { Left: IdentifierNameSyntax { Identifier.Text: "System" }, Right: GenericNameSyntax { Identifier.Text: "Nullable", TypeArgumentList.Arguments: [var inner] } } => inner,
         _ => type,
+    };
+
+    private static TypeSyntax? UnwrapReferenceNullable(TypeSyntax? type)
+    {
+        var current = type;
+        while (current is NullableTypeSyntax nullable) current = nullable.ElementType;
+        return current;
+    }
+
+    private static bool IsTaskShape(TypeSyntax? type) => type switch
+    {
+        IdentifierNameSyntax id => id.Identifier.Text == "Task",
+        QualifiedNameSyntax q => IsTaskShape(q.Right),
+        _ => false,
+    };
+
+    private static bool IsTaskWithIntShape(TypeSyntax? type) => type switch
+    {
+        GenericNameSyntax { Identifier.Text: "Task", TypeArgumentList.Arguments: [var arg] } => IsInt(arg),
+        QualifiedNameSyntax q => IsTaskWithIntShape(q.Right),
+        _ => false,
+    };
+
+    private static bool IsStringName(TypeSyntax? type) => type switch
+    {
+        PredefinedTypeSyntax predefined => predefined.Keyword.IsKind(SyntaxKind.StringKeyword),
+        IdentifierNameSyntax id => id.Identifier.Text == "String",
+        QualifiedNameSyntax { Left: var left, Right.Identifier.Text: "String" } => IsSystemNamespace(left),
+        _ => false,
     };
 
     private static bool IsBooleanName(TypeSyntax type) => type switch
@@ -80,27 +128,4 @@ public static class TypeShapes
         AliasQualifiedNameSyntax { Alias.Identifier.Text: "global", Name.Identifier.Text: "System" } => true,
         _ => false,
     };
-
-    private static bool IsQualifier(SimpleNameSyntax name)
-    {
-        SyntaxNode current = name;
-        while (true)
-        {
-            switch (current.Parent)
-            {
-                case AliasQualifiedNameSyntax alias when alias.Alias == current:
-                    return true;
-                case AliasQualifiedNameSyntax alias:
-                    current = alias;
-                    break;
-                case QualifiedNameSyntax qualified when qualified.Left == current:
-                    return true;
-                case QualifiedNameSyntax qualified:
-                    current = qualified;
-                    break;
-                default:
-                    return false;
-            }
-        }
-    }
 }
