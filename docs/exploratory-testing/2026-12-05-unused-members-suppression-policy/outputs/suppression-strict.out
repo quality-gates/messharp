@@ -1,0 +1,28 @@
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:9   UnusedPrivateField         Avoid unused private fields such as 'unusedA'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:11  UnusedPrivateField         Avoid unused private fields such as 'unusedB'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:11  UnusedPrivateField         Avoid unused private fields such as 'unusedC'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:13  UnusedPrivateField         Avoid unused private fields such as 'Bad_Field'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:13  CamelCasePropertyName      The property Bad_Field is not named in camelCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:14  CamelCasePropertyName      The property bad_prop is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:17  ConstantNamingConventions  Constant bad_const should be defined in PascalCase
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:19  UnusedPrivateField         Avoid unused private fields such as 'q'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:19  ShortVariable              Avoid variables with short names like q. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:20  UnusedPrivateMethod        Avoid unused private methods such as 'Dead'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:23  UnusedFormalParameter      Avoid unused parameters such as 'deadParam'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:28  UnusedLocalVariable        Avoid unused local variables such as 'quiet'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:29  UnusedLocalVariable        Avoid unused local variables such as 'loud'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:36  UnusedFormalParameter      Avoid unused parameters such as 'dead'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:40  UnusedFormalParameter      Avoid unused parameters such as 'deadCtor'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:46  CamelCasePropertyName      The property a_b is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:46  ShortClassName             Avoid classes with short names like E. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:46  ConstantNamingConventions  Constant a_b should be defined in PascalCase
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:51  UnusedFormalParameter      Avoid unused parameters such as 'Bad_Param'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:51  CamelCaseParameterName     The parameter Bad_Param is not named in camelCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:51  ShortMethodName            Avoid using short method names like Rec::M(). The configured minimum method name length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:54  UnusedFormalParameter      Avoid unused parameters such as 'deadAttr'.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:59  BooleanArgumentFlag        The method IThing::Flag has a boolean flag argument on, which is a certain sign of a Single Responsibility Principle violation.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:59  ShortVariable              Avoid variables with short names like on. Configured minimum length is 3.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:67  ElseExpression             The method get_Value uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:67  CamelCaseMethodName        The method get_Value is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:76  CamelCaseMethodName        The method operator - is not named in PascalCase.
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/suppression/Sup.cs:77  ElseExpression             The method operator - uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.

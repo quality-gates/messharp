@@ -1,0 +1,13 @@
+v23/fixtures/suppression/Sup.cs:13  UnusedPrivateField         Avoid unused private fields such as 'Bad_Field'.
+v23/fixtures/suppression/Sup.cs:19  UnusedPrivateField         Avoid unused private fields such as 'q'.
+v23/fixtures/suppression/Sup.cs:23  UnusedFormalParameter      Avoid unused parameters such as 'deadParam'.
+v23/fixtures/suppression/Sup.cs:28  UnusedLocalVariable        Avoid unused local variables such as 'quiet'.
+v23/fixtures/suppression/Sup.cs:29  UnusedLocalVariable        Avoid unused local variables such as 'loud'.
+v23/fixtures/suppression/Sup.cs:46  CamelCasePropertyName      The property a_b is not named in PascalCase.
+v23/fixtures/suppression/Sup.cs:46  ConstantNamingConventions  Constant a_b should be defined in PascalCase
+v23/fixtures/suppression/Sup.cs:51  ShortMethodName            Avoid using short method names like Rec::M(). The configured minimum method name length is 3.
+v23/fixtures/suppression/Sup.cs:51  UnusedFormalParameter      Avoid unused parameters such as 'Bad_Param'.
+v23/fixtures/suppression/Sup.cs:54  UnusedFormalParameter      Avoid unused parameters such as 'deadAttr'.
+v23/fixtures/suppression/Sup.cs:59  ShortVariable              Avoid variables with short names like on. Configured minimum length is 3.
+v23/fixtures/suppression/Sup.cs:67  CamelCaseMethodName        The method get_Value is not named in PascalCase.
+v23/fixtures/suppression/Sup.cs:76  CamelCaseMethodName        The method operator - is not named in PascalCase.

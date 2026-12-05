@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Record an exploratory pass covering unused private members, suppression, and team rulesets.
 - Record an exploratory pass covering file discovery, suppression, and CI reports.
 
 ### Changed

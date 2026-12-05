@@ -1,0 +1,17 @@
+== generic: dotnet build
+exit 0
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+== entry: dotnet build
+exit 0
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+ <- run exit 0
+== program: dotnet build
+exit 0
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+1 <- run exit 0

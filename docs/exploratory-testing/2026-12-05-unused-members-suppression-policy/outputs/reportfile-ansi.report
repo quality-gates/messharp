@@ -1,0 +1,6 @@
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/A & B.cs:2  [33mShortClassName[0m      [31mAvoid classes with short names like A. Configured minimum length is 3.[0m
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/A & B.cs:4  [33mLongVariable[0m        [31mAvoid excessively long variable names like averyveryverylongname. Keep variable name length under 10.[0m
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Z.cs:1      [33mUnusedPrivateField[0m  [31mAvoid unused private fields such as 'unused'.[0m
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Z.cs:1      [33mShortClassName[0m      [31mAvoid classes with short names like Z. Configured minimum length is 3.[0m
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs	-	CS1026: ) expected on line 1
+docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs	-	CS1513: } expected on line 1

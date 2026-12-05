@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pmd version="0.0.0-dev" tool="messharp" timestamp="2026-12-05T01:14:15.4525949+00:00">
+  <file name="docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/A &amp; B.cs">
+    <violation beginline="2" endline="5" rule="ShortClassName" ruleset="Naming Rules" externalInfoUrl="https://phpmd.org/rules/naming.html#shortclassname" priority="3">
+      Avoid classes with short names like A. Configured minimum length is 3.
+    </violation>
+    <violation beginline="4" endline="4" rule="LongVariable" ruleset="Naming Rules" externalInfoUrl="https://phpmd.org/rules/naming.html#longvariable" priority="2">
+      Avoid excessively long variable names like averyveryverylongname. Keep variable name length under 10.
+    </violation>
+  </file>
+  <file name="docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Z.cs">
+    <violation beginline="1" endline="1" rule="UnusedPrivateField" ruleset="Unused Code Rules" externalInfoUrl="https://phpmd.org/rules/unusedcode.html#unusedprivatefield" class="Z" priority="3">
+      Avoid unused private fields such as &#039;unused&#039;.
+    </violation>
+    <violation beginline="1" endline="1" rule="ShortClassName" ruleset="Naming Rules" externalInfoUrl="https://phpmd.org/rules/naming.html#shortclassname" priority="3">
+      Avoid classes with short names like Z. Configured minimum length is 3.
+    </violation>
+  </file>
+  <error filename="docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs" msg="CS1026: ) expected on line 1" />
+  <error filename="docs/exploratory-testing/2026-12-05-unused-members-suppression-policy/fixtures/policy/src/Broken.cs" msg="CS1513: } expected on line 1" />
+</pmd>
